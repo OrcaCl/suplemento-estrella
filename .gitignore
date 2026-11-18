@@ -2,9 +2,9 @@
 
 .old/
 
-# Brain — archivos privados
+# Brain — contenido privado (la carpeta se conserva con un .gitkeep vacío)
 brain/files/secure/*
-brain/files/secure/backup/*
+!brain/files/secure/.gitkeep
 
 # Claude Code
 .claude/settings.local.json

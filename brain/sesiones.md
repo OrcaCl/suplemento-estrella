@@ -3,6 +3,16 @@
 Hitos relevantes por sesión de trabajo. Las entradas más recientes van arriba.
 
 
+## Sesión — 2026-11-18 — prueba de humo de la 0.16.0 y correcciones para la 0.16.1
+
+**Contexto:** el autor actualizó el plugin a la 0.16.0 y corrió `project-init` en un directorio vacío: funcionó bien. La instancia "Hady", que hizo la prueba, anotó dos observaciones; ambas se verificaron en el código y eran defectos reales.
+
+- **`.gitkeep` en `brain/files/secure/`:** la plantilla de `.gitignore` ignoraba toda la carpeta, incluido un `.gitkeep`, así que `secure/` no existía en un clon nuevo (Hady la dejó sin versionar para respetar "nunca se commitea"). Se agregó la excepción `!brain/files/secure/.gitkeep`: el archivo está vacío, por lo que el contenido sigue sin versionarse, y las reglas de permisos y la estructura documentada apuntan a una carpeta que sí existe. Se quitó la línea redundante `secure/backup/*`. Este repo tenía el mismo defecto y se corrigió igual.
+- **`spec/features.md` no existe:** la plantilla de `SPEC.md` y el "Árbitro de destino" de `spec-driven-development` lo citaban, pero `project-init` crea `api.md`, `cerrados.md`, `datos.md` y `objetivos.md`. Hady lo cambió a `spec/objetivos.md`; **se eligió otro destino**: `objetivos.md` es el backlog vivo (En curso, Backlog, Descartado) y no corresponde al detalle técnico de un componente; el destino que calza es la sección Anexos de `spec/datos.md`.
+- **Versión:** son correcciones, no cambios de comportamiento: corresponden a una **0.16.1** (parche), todavía sin publicar. El autor decide si la publica ahora o la junta con lo que salga de la migración de proyectos.
+
+---
+
 ## Sesión — 2026-11-18 — verificación previa a publicar y cierre (`keepit`)
 
 **Contexto:** el autor preguntó si se podía hacer `keepit` y lanzar la 0.16.0 sin romper nada, y pidió empezar por el punto de retorno y el cierre.

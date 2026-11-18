@@ -146,7 +146,7 @@ git remote -v
     └── files/
         ├── (raíz)          # lo que el usuario sube — público, sí se versiona
         ├── manual/         # lo que Code genera o parsea para contexto — público, sí se versiona
-        └── secure/         # material para enseñarle algo puntual al modelo y luego retirarlo — nunca se commitea, nunca se lee en contexto de forma persistente
+        └── secure/         # material para enseñarle algo puntual al modelo y luego retirarlo — su contenido nunca se commitea (la carpeta se conserva con un `.gitkeep` vacío) y nunca se lee en contexto de forma persistente
 ```
 
 Los archivos `ADR-NNN.md`, `INT-NNN.md`, `NOC-NNN.md`, `DEP-NNN.md`, `REF-NNN.md` y `REFX-NNN.md` viven en **`brain/reports/`**, no en la raíz de `brain/`, que solo conserva `index.md` y `sesiones.md` (ADR-019) — pero **no se crean vacíos al inicializar**. `brain/` arranca sin ningún registro; el primero de cada categoría se crea recién cuando ocurre la decisión real, en un registro por umbral, un `ward` o un cierre de sesión (ver skill `brain-kms`). Lo único que este paso crea desde el día 1 es `index.md` (con la tabla vacía), `sesiones.md`, `TOASK.md`, `reports/` (con un `.gitkeep`) y la estructura de `trackers/`/`files/`.
@@ -165,7 +165,7 @@ Ver `references/spec-md-template.md` y `references/spec-folder-templates.md` par
 
 **No se genera `.claudeignore`:** según la documentación oficial de Claude Code ese archivo no tiene efecto. La protección real son las reglas `permissions.deny` con `Read(...)`.
 
-Ambos deben excluir explícitamente `brain/files/secure/` (creado en el Paso 1) — es la única carpeta que requiere protección doble: nunca se commitea y nunca se lee en contexto. Aclarar al humano el alcance real de `Read` deny: cubre las herramientas de archivos y comandos de Bash como `cat`, no scripts que abren archivos por su cuenta; para bloquear todo proceso, el sandbox de Claude Code.
+Ambos deben excluir explícitamente `brain/files/secure/` (creado en el Paso 1) — es la única carpeta que requiere protección doble: su contenido nunca se commitea (solo el `.gitkeep` vacío que conserva la carpeta, ver la excepción de la plantilla) y nunca se lee en contexto. Aclarar al humano el alcance real de `Read` deny: cubre las herramientas de archivos y comandos de Bash como `cat`, no scripts que abren archivos por su cuenta; para bloquear todo proceso, el sandbox de Claude Code.
 
 ## Paso 3 — CLAUDE.md base
 

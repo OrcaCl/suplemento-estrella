@@ -63,10 +63,13 @@ build/
 .DS_Store
 Thumbs.db
 
-# Brain — archivos privados (solo si el proyecto usa la estructura completa)
+# Brain — contenido privado (solo si el proyecto usa la estructura completa).
+# La carpeta se conserva con un .gitkeep vacío; su contenido nunca se versiona.
 brain/files/secure/*
-brain/files/secure/backup/*
+!brain/files/secure/.gitkeep
 ```
+
+**Por qué la excepción `!brain/files/secure/.gitkeep`:** sin ella, `secure/` no existe en un clon nuevo y hay que crearla a mano, y las reglas de permisos y la estructura documentada apuntan a una carpeta ausente. El `.gitkeep` está vacío, así que no contradice "el contenido nunca se versiona". Crear el archivo vacío al inicializar el proyecto (Paso 1 de `project-init`).
 
 `.claude/settings.local.json` se ignora aunque Claude Code lo agregue a la exclusión global de git al escribirlo: si el archivo se crea a mano, nadie más lo ignora por ti.
 

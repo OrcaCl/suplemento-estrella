@@ -74,7 +74,7 @@ Si algo no encaja claramente en una fila, es señal de que puede necesitar su pr
 |---|---|---|
 | Narrativa de la sesión, hallazgos, el "por qué" | `brain/sesiones.md` | Nada — ni en el header, ni en el footer, ni en una fila (salvo las N filas de `sesiones_anteriores_en_spec`) |
 | Ítem cerrado | `spec/cerrados.md` (ID + fecha + evidencia) | Nada — sale de la §3 |
-| Detalle técnico de un componente | `spec/features.md` | 1 fila por componente en la §7, sin detalle |
+| Detalle técnico de un componente | `spec/datos.md` (sección Anexos) | 1 fila por componente en la §7, sin detalle |
 | Schema de API o hallazgo de integración | `spec/api.md` | Solo el puntero |
 | Decisión de arquitectura, proceso o riesgo | `brain/reports/ADR\|INT\|NOC-*.md` + `brain/index.md` | Solo el puntero, en la §5 |
 | Planes de sesiones pasadas | `spec/cerrados.md` o `brain/sesiones.md` | Nada |

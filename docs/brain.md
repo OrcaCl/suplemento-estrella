@@ -129,7 +129,7 @@ En lugar de volver a consumir cientos de líneas de contexto, el agente puede co
 
 ## files/secure/
 
-Contiene información sensible necesaria para desarrollar el proyecto pero que nunca debería distribuirse junto al repositorio público.
+Contiene información sensible necesaria para desarrollar el proyecto pero que nunca debería distribuirse junto al repositorio público. La carpeta se conserva en el repositorio con un `.gitkeep` vacío, para que exista en un clon nuevo; su contenido nunca se versiona (`.gitignore`).
 
 Por ejemplo:
 

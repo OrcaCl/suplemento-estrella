@@ -9,7 +9,7 @@ Copiar esta estructura como `SPEC.md` en la raíz del proyecto. Reemplazar los p
 ```markdown
 <!-- TAMAÑO: referencia de 1000 líneas (spec_tope_lineas), solo avisa. Criterio: ¿esto lo necesita el agente al abrir la sesión?
      Al actualizar: REEMPLAZAR, no acumular. Narrativa → brain/sesiones.md · ítems cerrados → spec/cerrados.md (ID + fecha + evidencia) ·
-     detalle técnico de componentes → spec/features.md · schemas de API → spec/api.md.
+     detalle técnico de componentes → spec/datos.md (sección Anexos) · schemas de API → spec/api.md.
      Header = solo fecha · §2 "Última sesión" = 1 fila ≤ 400 car. que sobrescribe la anterior · footer = 1 línea ≤ 300 car.
      Pendientes: SOLO en §3 (sin "Próxima sesión"/"Prioridad N" ni `- [ ]` en otras secciones).
      Antes de commitear: revisar consistencia (versión de cabecera y footer, sin pendientes fuera de §3, IDs únicos). Si el tamaño da aviso, informar; no frena el commit. -->

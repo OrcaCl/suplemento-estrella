@@ -4,6 +4,14 @@ Registro único de hitos del harness Suplemento Estrella — Core y los runtimes
 
 Versionado semántico (semver) desde 2026-09-11 — antes cada componente versionaba solo por hash de commit git, sin relación con semver. El punto de partida `0.10.0` para Claude Code no es un cálculo retroactivo estricto: es una estimación de madurez relativa (pre-1.0, desarrollo activo) al momento de adoptar semver — ver ADR-001 en `brain/`.
 
+## Sin publicar — 0.16.1
+
+Correcciones encontradas en la prueba de humo de la 0.16.0 en una carpeta vacía (observaciones de la instancia "Hady" y del autor).
+
+### Fixed
+- **[Core]** `project-init`: la plantilla de `.gitignore` ignoraba todo `brain/files/secure/*`, incluido un `.gitkeep`, así que `secure/` no existía en un clon nuevo y había que crearla a mano. Ahora la plantilla agrega la excepción `!brain/files/secure/.gitkeep` (un archivo vacío que conserva la carpeta; el contenido sigue sin versionarse) y se quitó la línea redundante `secure/backup/*`.
+- **[Core]** La plantilla de `SPEC.md` y la tabla "Árbitro de destino" de `spec-driven-development` mandaban el detalle técnico de componentes a `spec/features.md`, un archivo que `project-init` no crea. Ahora apuntan a `spec/datos.md` (sección Anexos); `spec/objetivos.md` es el backlog vivo y no el lugar del detalle técnico.
+
 ## 2026-11-18 — Core v0.16.0
 
 Actualización grande. **Lee primero la nota de seguridad sobre `.claudeignore`** y la guía [`migracion-0.16.md`](plugins/suplemento-core/skills/project-init/references/migracion-0.16.md): cada proyecto ya inicializado necesita revisión manual.
