@@ -17,6 +17,7 @@ Cambio de comportamiento (versión menor): la segurización pasa de aplicarse al
 - **[Core v0.17.0]** Skill **`preparar-deploy`**: pasa el proyecto a modo producción (o de vuelta a desarrollo) con confirmación previa.
 - **[Core v0.17.0]** `project-init` hace una **entrevista de alcance** (Paso 1a) y no termina mientras queden `{{…}}` sin resolver; antes los placeholders del `SPEC.md` no tenían ningún paso que los llenara.
 - **[Core v0.17.0]** Guía de migración `migracion-0.17.md`.
+- **[Core v0.17.0]** `project-init` abre con un mensaje de bienvenida que explica los cinco pasos que se van a pedir (entorno, preguntas, nombre, plan, creación) antes de revisar nada.
 
 ### Fixed
 - **[Core]** `project-init`: la plantilla de `.gitignore` ignoraba todo `brain/files/secure/*`, incluido un `.gitkeep`, así que `secure/` no existía en un clon nuevo y había que crearla a mano. Ahora la plantilla agrega la excepción `!brain/files/secure/.gitkeep` (un archivo vacío que conserva la carpeta; el contenido sigue sin versionarse) y se quitó la línea redundante `secure/backup/*`.

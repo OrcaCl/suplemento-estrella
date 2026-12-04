@@ -16,6 +16,26 @@ Por eso la estructura completa (`spec/` + `brain/`) se crea siempre, desde el in
 
 También evita un problema más básico: proponer una estructura de documentación con la convención de registro por `ward`/`keepit` (`documentation-convention`) cuando todavía no hay ni git instalado ni un remoto configurado. Sin eso, esa convención es imposible de cumplir desde el primer día.
 
+## Bienvenida — lo primero que ve el humano
+
+Lo **primero** que hace `project-init`, antes de revisar nada o de ejecutar un comando, es presentarse con este mensaje (adaptar solo si el directorio ya tiene contenido, según el Paso 0). Es lo único que se dice de entrada; las comprobaciones de los pasos siguientes se hacen sin anunciarlas una por una:
+
+> 👋 **Vamos a inicializar tu proyecto con Suplemento Estrella.**
+>
+> Te voy a acompañar en estos pasos, y no escribo ningún archivo hasta que confirmes el plan:
+>
+> 1. **Revisar el entorno:** que git esté instalado y el proyecto conectado a un repositorio en GitHub.
+> 2. **Conocer tu proyecto:** te haré unas pocas preguntas, de a una — qué problema resuelve, qué tecnologías usarás, si habrá login o datos personales, a qué apuntará el `.env` y cómo llamar al backlog. Con eso lleno el `SPEC.md` y el `CLAUDE.md`; lo que aún no sepas queda como "por definir".
+> 3. **Nombre para mí:** puedes darle un nombre a la instancia con la que trabajas, o dejarla sin nombre.
+> 4. **Mostrarte el plan:** verás el árbol de carpetas y archivos y me dirás si lo apruebas.
+> 5. **Crear y respaldar:** creo la estructura, reviso que no haya secretos y hago el primer commit y push.
+>
+> El proyecto parte en **modo desarrollo**: permisos livianos para que trabajar no sea una carrera de avisos. Cuando vayas a desplegar, la skill `preparar-deploy` aplica la seguridad completa.
+>
+> ¿Partimos con el paso 1?
+
+Esperar la respuesta del humano antes de seguir. Si el humano ya trajo información en su primer mensaje (por ejemplo, el nombre del proyecto), no volver a preguntarla en el Paso 1a.
+
 ## Paso 0 — Detectar estado existente antes de asumir que es un proyecto nuevo
 
 Antes de crear nada, revisar el directorio actual. `project-init` no debe asumir que está partiendo de cero — un directorio con contenido previo cambia completamente qué proponer.
