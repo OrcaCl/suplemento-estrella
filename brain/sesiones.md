@@ -11,7 +11,8 @@ Hitos relevantes por sesión de trabajo. Las entradas más recientes van arriba.
 - **Preguntas del SPEC:** nunca existió un paso que llenara los placeholders; la única pregunta histórica era el tamaño del proyecto (quitada en `5ba4e72`). Se agregó el Paso 1a (entrevista de alcance) y una regla de cierre sin `{{…}}`.
 - **Aviso de colisión:** `documentation-convention` se activa "siempre que estés por hacer un commit" y `project-init` hace uno en el Paso 5; la instancia leyó la sección y la narró. Ahora es una verificación silenciosa, solo en `ward`/`keepit`/`housekeeping`.
 - **Decisión:** ADR-024 (dos modos, skill `preparar-deploy`, migración `migracion-0.17.md`). Versión **0.17.0**; la 0.16.1 no se publica por separado (`117e731` queda incluido). `.claude/settings.json` de este repo sin el `ask` sobre `secure/`.
-- **Validación:** `claude plugin validate` pasa para el plugin y el marketplace. Falta la prueba de humo real (ítem 24).
+- **Validación:** `claude plugin validate` pasa para el plugin y el marketplace. El autor hizo la prueba de humo con `claude --plugin-dir` en una carpeta vacía: la entrevista preguntó todo y `ward` no mostró el aviso de colisión. Sin probar: `preparar-deploy` y la sintaxis de los `allow` (ítem 24). En una carpeta vacía la skill no se activa sola: hay que pedir `project-init` (ítem 27, 0.18.0).
+- **Bienvenida:** `project-init` abre ahora con un mensaje que explica los cinco pasos, a pedido del autor.
 
 ---
 
