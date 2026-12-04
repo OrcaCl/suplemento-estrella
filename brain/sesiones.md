@@ -3,6 +3,18 @@
 Hitos relevantes por sesión de trabajo. Las entradas más recientes van arriba.
 
 
+## Sesión — 2026-12-04 — la segurización pasa al deploy (0.17.0)
+
+**Contexto:** el autor empezó otro proyecto (api-valhalla) y la 0.16.0 le generó problemas de lectura, escritura y shell: `project-init` aplicaba el `deny` completo, sin `allow`, y la skill de seguridad proponía ASVS 2 desde el inicio. Freya entregó un reporte con cuatro hallazgos; el autor propuso mover la segurización al momento del deploy. Además observó que `project-init` no hacía las preguntas del SPEC y que arrancaba narrando el aviso de colisión de `ward`/`keepit`.
+
+- **Verificado contra el plugin:** tres de los cuatro hallazgos son del plugin; la regla "Code no lee .env ni abre túneles" es del `CLAUDE.md` de api-valhalla (no aparece en ningún archivo de este repo). El `ask` sobre `secure/` que usaba este repo era un parche de la misma contradicción (la carpeta existe para ser leída).
+- **Preguntas del SPEC:** nunca existió un paso que llenara los placeholders; la única pregunta histórica era el tamaño del proyecto (quitada en `5ba4e72`). Se agregó el Paso 1a (entrevista de alcance) y una regla de cierre sin `{{…}}`.
+- **Aviso de colisión:** `documentation-convention` se activa "siempre que estés por hacer un commit" y `project-init` hace uno en el Paso 5; la instancia leyó la sección y la narró. Ahora es una verificación silenciosa, solo en `ward`/`keepit`/`housekeeping`.
+- **Decisión:** ADR-024 (dos modos, skill `preparar-deploy`, migración `migracion-0.17.md`). Versión **0.17.0**; la 0.16.1 no se publica por separado (`117e731` queda incluido). `.claude/settings.json` de este repo sin el `ask` sobre `secure/`.
+- **Validación:** `claude plugin validate` pasa para el plugin y el marketplace. Falta la prueba de humo real (ítem 24).
+
+---
+
 ## Sesión — 2026-11-18 — prueba de humo de la 0.16.0 y correcciones para la 0.16.1
 
 **Contexto:** el autor actualizó el plugin a la 0.16.0 y corrió `project-init` en un directorio vacío: funcionó bien. La instancia "Hady", que hizo la prueba, anotó dos observaciones; ambas se verificaron en el código y eran defectos reales.

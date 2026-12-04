@@ -4,9 +4,19 @@ Registro único de hitos del harness Suplemento Estrella — Core y los runtimes
 
 Versionado semántico (semver) desde 2026-09-11 — antes cada componente versionaba solo por hash de commit git, sin relación con semver. El punto de partida `0.10.0` para Claude Code no es un cálculo retroactivo estricto: es una estimación de madurez relativa (pre-1.0, desarrollo activo) al momento de adoptar semver — ver ADR-001 en `brain/`.
 
-## Sin publicar — 0.16.1
+## Sin publicar — 0.17.0
 
-Correcciones encontradas en la prueba de humo de la 0.16.0 en una carpeta vacía (observaciones de la instancia "Hady" y del autor).
+Cambio de comportamiento (versión menor): la segurización pasa de aplicarse al inicializar a aplicarse al desplegar. Lee [`migracion-0.17.md`](plugins/suplemento-core/skills/project-init/references/migracion-0.17.md). Incluye las correcciones de la prueba de humo de la 0.16.0, que no se publicaron por separado como 0.16.1.
+
+### Changed
+- **[Core v0.17.0]** `project-init` genera `.claude/settings.json` en modo `desarrollo`: `deny` solo de llaves (más `.env` si apunta a servidores reales), `allow` básico y `brain/files/secure/` legible. Antes aplicaba desde el primer día un `deny` completo sin ningún `allow`, que frenaba el trabajo y contradecía el propósito de `secure/`. El `.gitignore` sigue siendo completo. Decisión en ADR-024 (reemplaza parcialmente a ADR-018).
+- **[Core v0.17.0]** `seguridad-por-diseno` separa los controles de código seguro, que valen siempre, de lo propio de producción (`deny` completo, nivel ASVS previsto, `gitleaks`), que aplica `preparar-deploy`. Nueva línea `modo_seguridad` en `CLAUDE.md`. Matiza ADR-014.
+- **[Core v0.17.0]** El aviso de colisión de `ward`, `keepit`, `housekeeping` y `documentation-convention` es una verificación silenciosa: solo habla si hay un comando local homónimo, y no se ejecuta durante `project-init` (la instancia lo narraba al arrancar).
+
+### Added
+- **[Core v0.17.0]** Skill **`preparar-deploy`**: pasa el proyecto a modo producción (o de vuelta a desarrollo) con confirmación previa.
+- **[Core v0.17.0]** `project-init` hace una **entrevista de alcance** (Paso 1a) y no termina mientras queden `{{…}}` sin resolver; antes los placeholders del `SPEC.md` no tenían ningún paso que los llenara.
+- **[Core v0.17.0]** Guía de migración `migracion-0.17.md`.
 
 ### Fixed
 - **[Core]** `project-init`: la plantilla de `.gitignore` ignoraba todo `brain/files/secure/*`, incluido un `.gitkeep`, así que `secure/` no existía en un clon nuevo y había que crearla a mano. Ahora la plantilla agrega la excepción `!brain/files/secure/.gitkeep` (un archivo vacío que conserva la carpeta; el contenido sigue sin versionarse) y se quitó la línea redundante `secure/backup/*`.

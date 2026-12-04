@@ -8,10 +8,6 @@
       "Read(**/*.pem)",
       "Read(**/*.key)",
       "Read(**/id_rsa*)"
-    ],
-    "ask": [
-      "Read(./brain/files/secure/**)",
-      "Edit(./brain/files/secure/**)"
     ]
   }
 }

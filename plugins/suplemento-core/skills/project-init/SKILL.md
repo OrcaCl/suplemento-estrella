@@ -20,6 +20,8 @@ También evita un problema más básico: proponer una estructura de documentaci�
 
 Antes de crear nada, revisar el directorio actual. `project-init` no debe asumir que está partiendo de cero — un directorio con contenido previo cambia completamente qué proponer.
 
+**No ejecutar ni mencionar el aviso de colisión de `ward`/`keepit`** (de `documentation-convention`) durante `project-init`: esta skill no crea comandos locales y el aviso solo aplica cuando se ejecuta `ward` o `keepit`. No anunciar "voy a revisar si choca con alguna skill".
+
 Chequear, en este orden:
 
 1. **¿Existe `.git` con historial?**
@@ -146,26 +148,44 @@ git remote -v
     └── files/
         ├── (raíz)          # lo que el usuario sube — público, sí se versiona
         ├── manual/         # lo que Code genera o parsea para contexto — público, sí se versiona
-        └── secure/         # material para enseñarle algo puntual al modelo y luego retirarlo — su contenido nunca se commitea (la carpeta se conserva con un `.gitkeep` vacío) y nunca se lee en contexto de forma persistente
+        └── secure/         # material para enseñarle algo puntual al modelo y luego retirarlo — su contenido nunca se commitea (la carpeta se conserva con un `.gitkeep` vacío)
 ```
 
 Los archivos `ADR-NNN.md`, `INT-NNN.md`, `NOC-NNN.md`, `DEP-NNN.md`, `REF-NNN.md` y `REFX-NNN.md` viven en **`brain/reports/`**, no en la raíz de `brain/`, que solo conserva `index.md` y `sesiones.md` (ADR-019) — pero **no se crean vacíos al inicializar**. `brain/` arranca sin ningún registro; el primero de cada categoría se crea recién cuando ocurre la decisión real, en un registro por umbral, un `ward` o un cierre de sesión (ver skill `brain-kms`). Lo único que este paso crea desde el día 1 es `index.md` (con la tabla vacía), `sesiones.md`, `TOASK.md`, `reports/` (con un `.gitkeep`) y la estructura de `trackers/`/`files/`.
 
 Nota sobre `objetivos.md`: el nombre debe adaptarse al dominio del proyecto (ej. `features.md`, `roadmap.md`) — la función es siempre la misma, backlog vivo entre lo que el usuario necesita y lo que el agente sugiere.
 
-**Nota sobre `files/secure/`:** no es solo "privado" en abstracto — es material que se usa para darle contexto puntual al modelo sobre algo (documentación de un sistema externo, un manual técnico) y que después de cumplir su propósito puede retirarse, a diferencia de los otros dos niveles de `files/` que se acumulan indefinidamente.
+**Nota sobre `files/secure/`:** no es solo "privado" en abstracto — es material que se usa para darle contexto puntual al modelo sobre algo (documentación de un sistema externo, un manual técnico) y que después de cumplir su propósito puede retirarse, a diferencia de los otros dos niveles de `files/` que se acumulan indefinidamente. **Por eso el agente puede leerla** en modo desarrollo: la protege el `.gitignore` (no se versiona), no una regla de permisos (ADR-024).
 
 **Regla no negociable, aprendida de un caso real:** `brain/index.md` contiene únicamente la tabla de registros — de cualquier categoría (ADR, INT, NOC, DEP, REF, REFX) — y un puntero a `sesiones.md`. Nunca pegar el resumen de una sesión directamente en `index.md` — esa duplicación ya ocurrió una vez y terminó con ~30 secciones redundantes entre los dos archivos. `sesiones.md` es el único lugar para el detalle cronológico.
 
 Ver `references/spec-md-template.md` y `references/spec-folder-templates.md` para `SPEC.md` y `spec/`. Ver `references/brain-adr-template.md` (plantilla de ADR, `index.md`, `sesiones.md`, `TOASK.md`), `references/int-template.md`, `references/noc-template.md`, `references/dep-template.md`, y `references/ref-refx-template.md` para cada categoría de registro. Ver `references/trackers-templates.md` para bug report y feature proposal.
 
-## Paso 2 — `.gitignore` y reglas `deny`, siempre juntos
+## Paso 1a — Entrevista de alcance (antes de escribir nada)
+
+`SPEC.md` y `CLAUDE.md` traen placeholders (`{{…}}`) que **este paso llena**. Preguntar al humano, **de a una pregunta por mensaje**, sin asumir:
+
+1. **Problema y objetivo:** ¿qué problema resuelve el proyecto y cuál es el resultado esperado? → §1 del `SPEC.md` y "Contexto del proyecto" del `CLAUDE.md`.
+2. **Stack previsto:** lenguaje, framework, base de datos, comando de tests (si lo sabe; si no, "por definir"). → §6 del `SPEC.md` y tabla de stack del `CLAUDE.md`. Ver `tooling-roles` si no es Python.
+3. **Datos y exposición:** ¿habrá login, datos personales o algo expuesto a internet? → propone `asvs_nivel` (1 por defecto; 2 si hay login o datos personales) para cuando se despliegue.
+4. **Destino del `.env`:** ¿apuntará a servidores o bases de datos reales, o es todo local? → decide si el `.env` lleva `deny` en modo desarrollo (Paso 2).
+5. **Nombre del backlog vivo:** `spec/objetivos.md` u otro que encaje con el dominio (ver `references/spec-folder-templates.md`).
+
+Con las respuestas, llenar `SPEC.md` y `CLAUDE.md`. Lo que el humano no sepa todavía **no se deja como placeholder**: se escribe "por definir" y se agrega un ítem en la §3 del `SPEC.md` para resolverlo. El nombre de la instancia se pregunta aparte (Paso 3a).
+
+## Paso 2 — `.gitignore` y reglas de permisos, según el modo
 
 `.gitignore` y `.claude/settings.json` no son intercambiables — responden preguntas distintas ("¿esto se versiona?" vs. "¿puede el agente leerlo?"). Generar ambos juntos, fusionando con lo que ya exista. Ver `references/ignore-files-templates.md`.
 
-**No se genera `.claudeignore`:** según la documentación oficial de Claude Code ese archivo no tiene efecto. La protección real son las reglas `permissions.deny` con `Read(...)`.
+**No se genera `.claudeignore`:** según la documentación oficial de Claude Code ese archivo no tiene efecto.
 
-Ambos deben excluir explícitamente `brain/files/secure/` (creado en el Paso 1) — es la única carpeta que requiere protección doble: su contenido nunca se commitea (solo el `.gitkeep` vacío que conserva la carpeta, ver la excepción de la plantilla) y nunca se lee en contexto. Aclarar al humano el alcance real de `Read` deny: cubre las herramientas de archivos y comandos de Bash como `cat`, no scripts que abren archivos por su cuenta; para bloquear todo proceso, el sandbox de Claude Code.
+**Un proyecto nuevo arranca en `modo_seguridad: desarrollo`** (ADR-024): mientras solo el humano entra y prueba, y no hay agentes autónomos ni scripts que corran solos, las restricciones de producción estorban más de lo que protegen. El `.gitignore` es **siempre completo** (no depende del modo). El `.claude/settings.json` de desarrollo lleva:
+
+- `deny` solo para llaves (`*.pem`, `*.key`, `id_rsa*`), más `.env` y `.env.*` **únicamente si** el humano dijo en el Paso 1a que apunta a servidores o bases reales.
+- `allow` básico de lectura, `git status/diff/log` y el comando de tests del stack.
+- **Nada sobre `brain/files/secure/`:** debe poder leerse, ese es su propósito.
+
+El endurecimiento completo lo aplica la skill **`preparar-deploy`** cuando el humano vaya a desplegar. Dejar escrita en el `CLAUDE.md` la línea `modo_seguridad: desarrollo` y avisar al humano que existe esa skill. Aclarar el alcance real de `Read` deny: cubre las herramientas de archivos y comandos de Bash como `cat`, no scripts que abren archivos por su cuenta; para bloquear todo proceso, el sandbox de Claude Code.
 
 ## Paso 3 — CLAUDE.md base
 
@@ -180,7 +200,7 @@ Todo proyecto nuevo lleva un `CLAUDE.md` con estas secciones mínimas (ver `refe
 7. Convención de documentación: commits de código con normalidad; registro de `brain/`/`SPEC.md` por umbral al terminar una tarea con conocimiento nuevo (commit local, sin push), a `ward` explícito, o a `keepit` al cierre de sesión (obligatorio, con push); el modo `registro:` se declara en `CLAUDE.md` (ver skill `documentation-convention`)
 8. Nombre humano de la instancia, registrado en `## Contexto del proyecto` (ver Paso 3a)
 9. Convención de comentarios en el código: el código explica QUÉ y CÓMO, los comentarios explican POR QUÉ, y una limpieza o refactorización nunca elimina comentarios de decisión, regla de negocio, workaround o seguridad solo porque el código "parece claro" (ver skill `code-comment-convention`)
-10. Seguridad: línea `asvs_nivel` y puntero a la skill `seguridad-por-diseno` (1 por defecto; proponer 2 si el proyecto maneja login o datos personales)
+10. Seguridad: líneas `modo_seguridad: desarrollo` y `asvs_nivel`, y puntero a las skills `seguridad-por-diseno` y `preparar-deploy` (`asvs_nivel` 1 por defecto en desarrollo; el nivel que propone el Paso 1a —2 si hay login o datos personales— se aplica al desplegar)
 
 ## Paso 3a — Asignar un nombre humano a la instancia
 
@@ -198,6 +218,8 @@ El nombre resultante (o su ausencia, en el caso de la opción 4) se registra en 
 ## Paso 4 — Confirmar antes de escribir
 
 Antes de crear los archivos, mostrar al usuario el árbol de carpetas completo del Paso 1 y esperar confirmación explícita. No escribir archivos sin este paso.
+
+**Regla de cierre:** `project-init` no termina mientras quede algún `{{…}}` sin resolver en `SPEC.md`, `CLAUDE.md` o `spec/`. Buscarlos (`grep -rn '{{' SPEC.md CLAUDE.md spec/`) antes del Paso 5: cada uno se llena con lo respondido en el Paso 1a o se reemplaza por "por definir" con un ítem en la §3.
 
 ## Paso 5 — Primer commit y push, ahora que ya hay contenido real
 

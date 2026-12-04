@@ -44,7 +44,15 @@ Actualizar el plugin **no modifica los archivos de tus proyectos** (`SPEC.md`, `
 >
 > No es una puerta trasera ni da acceso a terceros, pero **el agente sí podía leer** esos archivos. En cada proyecto ya inicializado: crea `.claude/settings.json` con reglas `deny`, borra el `.claudeignore`, revisa que no haya secretos versionados y rota cualquier credencial que haya estado al alcance del agente. La guía paso a paso está en [`migracion-0.16.md`](plugins/suplemento-core/skills/project-init/references/migracion-0.16.md).
 
+**Guía de migración de la 0.17.0:** [`migracion-0.17.md`](plugins/suplemento-core/skills/project-init/references/migracion-0.17.md) — la segurización se aplica al desplegar, no al inicializar: dos modos (`desarrollo` por defecto y `produccion`), skill `preparar-deploy`, `brain/files/secure/` legible en desarrollo. Los proyectos creados con la 0.16.0 tienen un `deny` de más que estorba en desarrollo; la guía explica cómo bajarlo sin recrear nada.
+
 **Guía de migración de la 0.16.0:** [`migracion-0.16.md`](plugins/suplemento-core/skills/project-init/references/migracion-0.16.md) — protección de secretos con reglas `deny` (no `.claudeignore`), boletines en `brain/reports/`, registro por umbral, skill de seguridad, `housekeeping` y runtime Gemini retirado. Para versiones anteriores, revisa las entradas del [`CHANGELOG.md`](CHANGELOG.md) entre tu versión y la nueva.
+
+### Novedades de la 0.17.0
+
+- **Seguridad según la etapa:** `project-init` deja el proyecto en `modo_seguridad: desarrollo` (solo llaves en `deny`, `allow` básico, `brain/files/secure/` legible) y la skill nueva **`preparar-deploy`** aplica el `deny` completo y sube el nivel ASVS al desplegar (ADR-024).
+- **`project-init` entrevista el alcance:** problema, stack, datos y exposición, destino del `.env` y nombre del backlog; ya no deja placeholders sin resolver.
+- **Aviso de colisión silencioso:** `ward`, `keepit` y `housekeeping` solo hablan si encuentran un comando local homónimo.
 
 ### Novedades de la 0.16.0
 

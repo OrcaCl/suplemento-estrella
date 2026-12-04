@@ -47,7 +47,7 @@ Skill: `documentation-convention`. Los commits de código son continuos; el regi
 
 ## Seguridad por diseño
 
-Skill: `seguridad-por-diseno`. El código que se escribe con el harness debe acercarse a lo esperado de software de producción actual. La skill es una **guía, no una puerta**: según el tipo de cambio (autenticación, entrada de datos, secretos, dependencias, archivos, errores y logs) aplica controles basados en OWASP Top 10:2025 y ASVS 5.0, suma las reglas de OWASP para agentes (ASI 2026) y el modelado de amenazas, y al terminar avisa lo que no pudo cumplir. No reemplaza una auditoría. Ver ADR-014.
+Skill: `seguridad-por-diseno`. El código que se escribe con el harness debe acercarse a lo esperado de software de producción actual. La skill es una **guía, no una puerta**: según el tipo de cambio (autenticación, entrada de datos, secretos, dependencias, archivos, errores y logs) aplica controles basados en OWASP Top 10:2025 y ASVS 5.0, suma las reglas de OWASP para agentes (ASI 2026) y el modelado de amenazas, y al terminar avisa lo que no pudo cumplir. La segurización de permisos y archivos se aplica **al desplegar** con la skill `preparar-deploy`, no durante el desarrollo (ADR-024). No reemplaza una auditoría. Ver ADR-014.
 
 ## Integración
 

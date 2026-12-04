@@ -38,7 +38,7 @@ Regla de cuándo se actualiza la documentación del proyecto — complementa a `
 
 ## Aviso de colisión con comandos locales
 
-Antes de ejecutar `ward` o `keepit`, buscar en el proyecto `.claude/commands/{ward,keepit}.md` y `.claude/skills/{ward,keepit}/`. Un comando local con el mismo nombre **tapa** al del plugin, y uno heredado de versiones anteriores suele seguir el modelo viejo que acumula en `SPEC.md`. Si existe:
+**Es una verificación silenciosa que solo corre cuando se ejecuta `ward` o `keepit`** (no al hacer un commit cualquiera, ni durante `project-init`): no anunciarla ni preguntar "si hay colisiones"; si no hay nada, no decir nada. Antes de ejecutar `ward` o `keepit`, buscar en el proyecto `.claude/commands/{ward,keepit}.md` y `.claude/skills/{ward,keepit}/`. Un comando local con el mismo nombre **tapa** al del plugin, y uno heredado de versiones anteriores suele seguir el modelo viejo que acumula en `SPEC.md`. Si existe:
 
 1. Avisar al humano qué archivo es y **mostrar la diferencia de pasos** frente al comando del plugin.
 2. No sobrescribirlo ni borrarlo sin confirmación.

@@ -6,7 +6,7 @@ description: Limpieza y orden con calma, fuera de una sesión intensa — revisa
 
 Al recibir la palabra "housekeeping" del humano, ejecutar en orden. Es un **lint de la documentación y del harness**, pensado para hacerse con calma, no a mitad de una tarea crítica ni cuando quedan pocos tokens. No reemplaza a `ward` ni a `keepit`.
 
-0. **Aviso de colisión** — buscar `.claude/commands/housekeeping.md` y `.claude/skills/housekeeping/`. Si existe, avisar qué archivo es y en qué se diferencia; no sobrescribirlo ni borrarlo sin confirmación.
+0. **Aviso de colisión (silencioso)** — buscar `.claude/commands/housekeeping.md` y `.claude/skills/housekeeping/` sin anunciarlo; si no existen, no decir nada. Si existe, avisar qué archivo es y en qué se diferencia; no sobrescribirlo ni borrarlo sin confirmación.
 1. **Revisión en solo lectura — no modificar nada todavía.** Recorrer las tres áreas y anotar cada hallazgo con evidencia (`archivo:línea` o comando) y una propuesta:
    - **A. `SPEC.md` y `spec/`:**
      - Consistencia: fila "Sesión anterior" = `sesiones_anteriores_en_spec`, footer de una línea con la misma versión que la cabecera, ningún `- [ ]` fuera de §3 ni `[x]` dentro de ella, IDs sin duplicar.

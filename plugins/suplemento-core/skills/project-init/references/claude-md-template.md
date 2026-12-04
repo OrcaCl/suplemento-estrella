@@ -109,9 +109,10 @@ Valores por defecto de `suplemento-core`; borrar la línea que no se quiera camb
 
 ## Seguridad
 
-El código se escribe con la skill `seguridad-por-diseno` (guía por tipo de cambio basada en OWASP). Los secretos nunca van al repo ni al contexto: `.gitignore` y las reglas `deny` de `.claude/settings.json` lo respaldan.
+El código se escribe con la skill `seguridad-por-diseno` (guía por tipo de cambio basada en OWASP). Los secretos nunca van al repo: `.gitignore` lo respalda. La segurización completa se aplica **al desplegar**, con la skill `preparar-deploy`, no durante el desarrollo (ADR-024).
 
-- asvs_nivel: 1                # 1 base · 2 con login o datos personales · 3 sistemas críticos
+- modo_seguridad: desarrollo    # desarrollo = solo llaves en `deny` (más `.env` si apunta a servidores reales) · produccion = `deny` completo, lo aplica `preparar-deploy`
+- asvs_nivel: 1                # nivel vigente. Al desplegar sube al previsto: {{1 · 2 con login o datos personales · 3 sistemas críticos — viene del Paso 1a}}
 
 ---
 
