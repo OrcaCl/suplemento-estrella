@@ -14,6 +14,7 @@ Hitos relevantes por sesión de trabajo. Las entradas más recientes van arriba.
 - **Descubrimiento:** la limpieza de un proyecto afectado no depende del plugin; las reglas `deny` y los campos de seguridad viven en el propio proyecto.
 - **Renumerado:** esta decisión es ADR-025, para no chocar con los ADR-014 a ADR-024 de la línea retirada (que siguen en la historia).
 - **`README`:** se quitó el número de versión desfasado del estado del proyecto. `housekeeping` ahora avisa de filas de `SPEC.md` de más de ~600 caracteres (enmienda a ADR-011; solo informa).
+- **Ítems 19 y 20 registrados (Alta):** retirar `.claudeignore` sin reincorporar las reglas `deny`, y recuperar `brain/reports/`. Primeros cherry-picks de la recuperación selectiva.
 - Ítem 10 suspendido. Nada publicado.
 
 ### Archivos modificados

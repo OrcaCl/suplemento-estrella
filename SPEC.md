@@ -47,7 +47,8 @@ Suplemento Estrella es un **harness** de desarrollo asistido por agentes de cód
 
 **Alta**
 
-- _(vacío)_
+- [ ] **19** — Retirar `.claudeignore` del harness: no bloquea nada (viene de una propuesta temprana que Anthropic descartó). `project-init` deja de generarlo y los docs/plantillas dejan de mencionarlo (`project-init/SKILL.md`, `references/ignore-files-templates.md`, `documentation-convention/SKILL.md`); también el `.claudeignore` de este repo. **Solo el retiro: las reglas `deny` que lo reemplazaron en la línea retirada NO vuelven** (ADR-025). Fuente: commit `9b67eb7` de `failed-overengineering-try-later`, que mezcla este retiro con seguridad: extraer a mano solo lo del retiro. Primer cherry-pick de la recuperación selectiva
+- [ ] **20** — Recuperar la reorganización `brain/reports/` (los boletines — ADR, INT, NOC, DEP, REF/REFX — salen de la raíz de `brain/`, que crece incómodo en proyectos grandes). Fuente: commit `13092c2` (23 boletines movidos con `git mv`; actualiza `project-init`, `brain-kms`, comandos, plantillas, docs y guía de migración). Revisar que no arrastre reglas de seguridad; su ADR original fue el 019, así que registrarlo con el siguiente número libre (hoy 026) para no chocar con los de la línea retirada
 
 **Media**
 

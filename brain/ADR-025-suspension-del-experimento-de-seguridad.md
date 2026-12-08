@@ -14,6 +14,7 @@ Tras la 0.15.0 se fueron sumando mecanismos de seguridad (skill `seguridad-por-d
 3. **Nada se pierde:** los commits posteriores quedan en `failed-overengineering-try-later` y el parche de seguridad en `parche-0.17.1`.
 4. **Recuperación selectiva, más adelante y con revisión:** convenciones de frontend, accesibilidad, formularios y componentes, organización de boletines en Brain KMS, mejoras de `project-init`, retiro del runtime Gemini, y correcciones de licencias y documentación.
 5. **Las restricciones de seguridad descartadas no se reincorporan automáticamente.** Si se retoma el tema, se parte de cero, con alcance mínimo (KISS, YAGNI).
+6. **`.claudeignore` se retira** (no bloquea nada; proviene de una propuesta temprana que Anthropic descartó) y **las reglas `deny` que lo reemplazaron no vuelven**. `project-init` dejará de generar `.claudeignore` (ítem 19 de `SPEC.md`).
 
 ## Alternativas descartadas
 
