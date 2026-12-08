@@ -37,7 +37,7 @@ Suplemento Estrella es un **harness** de desarrollo asistido por agentes de cód
 | Marketplace | Registrado y `suplemento-core` instalado en el propio Claude Code del autor |
 | Versión del plugin `suplemento-core` (Claude Code) | `0.17.2` (fijada en `plugin.json`; semver desde 0.10.0, antes solo hash de commit) |
 | Versión del runtime Gemini | `0.1.6` (`runtimes/gemini-antigravity/runtime.json` — versiona independiente del plugin, con campo `core_version` de referencia = `0.15.0`) |
-| Última sesión | 2026-12-08 — **Recuperación a la base 0.15.0 (ADR-025):** se suspendió el experimento de seguridad tras fallar un proyecto en desarrollo con la última versión del plugin. Rama activa `recovery/pre-security`; plugin instalado 0.15.0 leído en vivo desde este repo (no cambiar de rama). Ítem 10 suspendido. Nada publicado |
+| Última sesión | 2026-12-08 — **Recuperación a la base 0.15.0 (ADR-025):** se suspendió el experimento de seguridad tras fallar un proyecto en desarrollo con la última versión del plugin. **0.17.2 publicada** (tag `v0.17.2`) y plugin instalado desde GitHub; ítem 10 suspendido; ítems 19 y 20 abiertos (cherry-picks). Ramas de respaldo solo locales (ítem 21) |
 
 ---
 
@@ -64,6 +64,7 @@ Suplemento Estrella es un **harness** de desarrollo asistido por agentes de cód
 - [ ] **7** — Runtime Gemini: `06-documentation-convention.md` manda a `keepit` a ejecutar "los pasos 1 a 7" de `ward`, que ahora tiene los pasos 0 a 8 y un paso 0a nuevo; revisar si el desfase es intencional
 - [ ] **9** — Diseñar una memoria propia local para reemplazar a claude-mem: por proyecto (sin mezclar proyectos personales, laborales y privados), con respaldo local en un NVMe de 500 GB (a montar) y/o respaldo externo opcional. Requiere diseño previo (NOC-001)
 - [ ] **15** — Revisar con calma (idealmente en un `housekeeping`) skills externas de referencia de ingenieros reconocidos, y dejar el harness pensado para el uso del autor sin volverlo inutilizable si un tercero o un equipo quisiera adoptarlo
+- [ ] **21** — Las ramas `failed-overengineering-try-later`, `parche-0.17.1` y `recovery/pre-security` existen solo en local. Si se quieren respaldar en GitHub, antes hay que reescribir los mensajes de commit y los registros de `brain/` que nombran un proyecto de cliente
 - [ ] **16** — Runtime Gemini: aplicar los cambios de esta tanda (ítems 11, 12 y 13, y los avisos ya retirados en core) en un `housekeeping`, fuera de sesiones de uso crítico de tokens
 
 Cerrados: 1, 2, 4, 8, 11, 12, 13, 17 _(detalle en `spec/cerrados.md`)_
@@ -114,7 +115,7 @@ Cerrados: 1, 2, 4, 8, 11, 12, 13, 17 _(detalle en `spec/cerrados.md`)_
 | Componente | Módulo | Estado |
 |---|---|---|
 | Marketplace | `.claude-plugin/marketplace.json` | Registrado |
-| Plugin core (Claude Code) | `plugins/suplemento-core/` | Preparado v0.17.2, sin publicar (recuperación, ADR-025); el plugin instalado se lee desde este repo |
+| Plugin core (Claude Code) | `plugins/suplemento-core/` | Publicado v0.17.2 (recuperación, ADR-025) |
 | Skill project-init | `plugins/suplemento-core/skills/project-init/` | Vigente — usada para inicializar este mismo repo |
 | Runtime Gemini (Antigravity) | `runtimes/gemini-antigravity/` | Vigente — 14 skills traducidas, incluye `01-brain-kms.md` y `14-code-comment-convention.md` |
 

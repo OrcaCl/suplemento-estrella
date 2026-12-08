@@ -15,13 +15,16 @@ Hitos relevantes por sesión de trabajo. Las entradas más recientes van arriba.
 - **Renumerado:** esta decisión es ADR-025, para no chocar con los ADR-014 a ADR-024 de la línea retirada (que siguen en la historia).
 - **`README`:** se quitó el número de versión desfasado del estado del proyecto. `housekeeping` ahora avisa de filas de `SPEC.md` de más de ~600 caracteres (enmienda a ADR-011; solo informa).
 - **Ítems 19 y 20 registrados (Alta):** retirar `.claudeignore` sin reincorporar las reglas `deny`, y recuperar `brain/reports/`. Primeros cherry-picks de la recuperación selectiva.
-- Ítem 10 suspendido. Nada publicado.
+- **0.17.2 publicada:** `origin/main` pasó de `79659ce` a `b7f3407` por fast-forward (sin `force`), con el tag `v0.17.2`. El plugin vuelve a la base 0.15.0 más ADR-011 a ADR-013; los tags `v0.16.0` a `v0.17.1` se conservan. Los ítems 19 y 20 no entraron en esta versión.
+- **Instalación:** el marketplace volvió a la fuente GitHub; el plugin instalado es la 0.17.2 desde su propia copia en caché (ya no depende de la rama activa de este repo). Respaldos de la configuración en `~/.claude/*.pre-github-0.17.2`.
+- **Ramas:** `main` local alineada con `origin/main`; `release/0.17.2` borrada tras comprobar que estaba contenida en `main`. `failed-overengineering-try-later`, `parche-0.17.1` y `recovery/pre-security` quedan solo en local (ítem 21).
+- Ítem 10 suspendido.
 
 ### Archivos modificados
-- brain/ADR-025-suspension-del-experimento-de-seguridad.md, brain/index.md, brain/sesiones.md, SPEC.md
+- brain/ADR-025-suspension-del-experimento-de-seguridad.md, brain/index.md, brain/sesiones.md, SPEC.md, CHANGELOG.md, plugins/suplemento-core/.claude-plugin/plugin.json (0.17.2), README.md, plugins/suplemento-core/commands/housekeeping.md, brain/ADR-011-tamano-de-spec-organico-solo-avisos.md
 
 ### Próximo
-- Limpiar y corregir el proyecto afectado; revisar qué de la 0.16 no es de seguridad para recuperarlo por cherry-pick; decidir cómo publicar la recuperación.
+- Limpiar y corregir el proyecto afectado (reglas `deny` y restos de la migración 0.16/0.17 en él); ítems 19 y 20 por cherry-pick desde una rama nueva basada en `main`.
 
 ---
 

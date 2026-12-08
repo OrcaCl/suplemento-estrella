@@ -26,7 +26,7 @@ Tras la 0.15.0 se fueron sumando mecanismos de seguridad (skill `seguridad-por-d
 - El ítem 10 de `SPEC.md` queda **suspendido**, no cerrado.
 - Mientras no se publique nada, el plugin instalado se lee en vivo desde este repo: cambiar de rama aquí cambia el plugin en todos los proyectos.
 - Los proyectos inicializados con 0.16 o 0.17 pueden conservar restos (reglas `deny`, campos de seguridad en `CLAUDE.md`/`SPEC.md`); su limpieza se hace proyecto por proyecto.
-- `origin/main` sigue mostrando la 0.17 hasta que el autor decida cómo publicar la recuperación (posible 0.17.2).
+- La recuperación se publicó como **0.17.2** (2026-12-08): fast-forward sobre `origin/main` con el tag `v0.17.2`, sin reescribir historia; quien tenía la 0.17.0 o 0.17.1 actualiza de forma normal.
 
 ## Commit
 
