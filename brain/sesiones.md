@@ -3,6 +3,26 @@
 Hitos relevantes por sesión de trabajo. Las entradas más recientes van arriba.
 
 
+## Sesión — 2026-12-08 — recuperación a la base 0.15.0
+
+**Contexto:** falló un proyecto en desarrollo y evidenció problemas con la última versión del plugin: las restricciones de seguridad acumuladas bloquearon flujos que funcionaban. El autor hizo la recuperación con Git y suspendió el experimento (ADR-014).
+
+**Hitos:**
+- **Ramas:** `recovery/pre-security` (base `875d2dd`, plugin 0.15.0) es la rama activa; `failed-overengineering-try-later` y `parche-0.17.1` conservan lo descartado; `main` local intacta.
+- **Plugin instalado:** se desinstaló la 0.17.0 y se instaló la 0.15.0, con el marketplace `suplemento-estrella` apuntando a este repo local (antes, a GitHub). Respaldos de la configuración en `~/.claude/*.pre-recovery-0.15`.
+- **Descubrimiento:** con el marketplace de tipo carpeta, el plugin se lee en vivo desde el árbol de trabajo: cambiar de rama en este repo cambia el plugin cargado en todos los proyectos.
+- **Descubrimiento:** la limpieza de un proyecto afectado no depende del plugin; las reglas `deny` y los campos de seguridad viven en el propio proyecto.
+- Ítem 10 suspendido. Nada publicado.
+
+### Archivos modificados
+- brain/ADR-014-suspension-del-experimento-de-seguridad.md, brain/index.md, brain/sesiones.md, SPEC.md
+
+### Próximo
+- Limpiar y corregir el proyecto afectado; revisar qué de la 0.16 no es de seguridad para recuperarlo por cherry-pick; decidir cómo publicar la recuperación.
+
+---
+
+
 ## Sesión — 2026-11-17 — comando `ketchup` (nombre acordado)
 
 **Contexto:** el autor pidió un comando para revisar las versiones de las skills externas, los plugins y las dependencias, y buscaba nombre. Entre `checkup`, `upkeep`, `stocktake` y `vitals`, prefirió `ketchup`: juego de palabras con *catch up* (ponerse al día), una palabra que no aparece sola al programar, y la imagen de que, si no se hace seguido, las dependencias se "desangran" y manchan el funcionamiento.

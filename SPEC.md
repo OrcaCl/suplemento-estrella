@@ -7,7 +7,7 @@
      Pendientes: SOLO en §3. Antes de commitear: revisar consistencia (lista en la skill spec-driven-development); el tamaño solo avisa. -->
 
 **Versión:** 0.15.0
-**Última actualización:** 2026-11-17
+**Última actualización:** 2026-12-08
 
 ---
 
@@ -37,7 +37,7 @@ Suplemento Estrella es un **harness** de desarrollo asistido por agentes de cód
 | Marketplace | Registrado y `suplemento-core` instalado en el propio Claude Code del autor |
 | Versión del plugin `suplemento-core` (Claude Code) | `0.15.0` (fijada en `plugin.json`; semver desde 0.10.0, antes solo hash de commit) |
 | Versión del runtime Gemini | `0.1.6` (`runtimes/gemini-antigravity/runtime.json` — versiona independiente del plugin, con campo `core_version` de referencia = `0.15.0`) |
-| Última sesión | 2026-11-17 — **Tres cambios al núcleo, sin publicar (plugin sigue en 0.15.0): tamaño de `SPEC.md` orgánico (ADR-011), registro por umbral (ADR-012) y comando `housekeeping` (ADR-013); ítems 11, 12 y 13 cerrados.** Telemetría de claude-mem apagada (NOC-001). Siguen el 14 y, de fondo, el 10 (seguridad OWASP) |
+| Última sesión | 2026-12-08 — **Recuperación a la base 0.15.0 (ADR-014):** se suspendió el experimento de seguridad tras fallar un proyecto en desarrollo con la última versión del plugin. Rama activa `recovery/pre-security`; plugin instalado 0.15.0 leído en vivo desde este repo (no cambiar de rama). Ítem 10 suspendido. Nada publicado |
 
 ---
 
@@ -51,7 +51,7 @@ Suplemento Estrella es un **harness** de desarrollo asistido por agentes de cód
 
 **Media**
 
-- [ ] **10** — Agregar una skill de seguridad (OWASP Top 10 y ASVS, más una metodología moderna de seguridad en el ciclo de desarrollo) a ambos runtimes, para que el código creado con el harness salga con medidas acordes a producción actual. Decidir si es skill nueva o se integra a las existentes. Prioridad Media-alta: no hay una skill externa conocida que cubra esto. Partir revisando las fuentes vigentes de OWASP
+- [ ] **10** — ⏸ **SUSPENDIDO (ADR-014, 2026-12-08)** — no retomar sin orden del autor; si se retoma, partir de cero y con alcance mínimo. Texto original: Agregar una skill de seguridad (OWASP Top 10 y ASVS, más una metodología moderna de seguridad en el ciclo de desarrollo) a ambos runtimes, para que el código creado con el harness salga con medidas acordes a producción actual. Decidir si es skill nueva o se integra a las existentes. Prioridad Media-alta: no hay una skill externa conocida que cubra esto. Partir revisando las fuentes vigentes de OWASP
 - [ ] **3** — Observar si el control de tamaño sin script basta en uso real; si `SPEC.md` vuelve a degradarse, reabrir la decisión del script (ADR-008)
 - [ ] **6** — Probar la oferta de `code-comment-convention` (paso 0a de `ward`/`keepit`) en un proyecto real ya instalado: que se ofrezca una sola vez y que respete el rechazo (ADR-009); puede hacerse junto con el ítem 2
 - [ ] **18** — Diseñar el comando **`ketchup`**: revisa en solo lectura las versiones de plugins, skills externas y dependencias (compara `PLUGINS.md` con `claude plugin list` y lo que haya de proyecto), informa lo desactualizado o en riesgo y actualiza solo lo que el humano apruebe, igual que `housekeeping`. El nombre juega con *catch up* (ponerse al día). Decidir si consulta internet o solo lo local, y cómo se relaciona con la skill de seguridad del ítem 10 (dependencias comprometidas) y con NOC-001
@@ -130,4 +130,4 @@ Cerrados: 1, 2, 4, 8, 11, 12, 13, 17 _(detalle en `spec/cerrados.md`)_
 
 ---
 
-_SPEC.md — v0.15.0. Última actualización: 2026-11-17._
+_SPEC.md — v0.15.0. Última actualización: 2026-12-08._
