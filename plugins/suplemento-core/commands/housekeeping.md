@@ -10,7 +10,7 @@ Al recibir la palabra "housekeeping" del humano, ejecutar en orden. Es un **lint
 1. **Revisión en solo lectura — no modificar nada todavía.** Recorrer las tres áreas y anotar cada hallazgo con evidencia (`archivo:línea` o comando) y una propuesta:
    - **A. `SPEC.md` y `spec/`:**
      - Consistencia: fila "Sesión anterior" = `sesiones_anteriores_en_spec`, footer de una línea con la misma versión que la cabecera, ningún `- [ ]` fuera de §3 ni `[x]` dentro de ella, IDs sin duplicar.
-     - Tamaño: líneas frente a la referencia `spec_tope_lineas` (solo aviso) y secciones que el agente no necesita al abrir la sesión (candidatas a `brain/` o `spec/`).
+     - Tamaño: líneas frente a la referencia `spec_tope_lineas` (solo aviso), filas de más de ~600 caracteres (solo aviso: se reportan para condensarlas aquí, nunca bloquean ni se avisan en `ward`/`keepit`) y secciones que el agente no necesita al abrir la sesión (candidatas a `brain/` o `spec/`).
      - Pendientes de §3 que ya están hechos (verificar contra el repo, no suponer); cierres en `spec/cerrados.md` sin evidencia verificable o fuera de orden por ID; `spec/roadmap-skills.md` incoherente con la §3.
    - **B. `brain/` y `sesiones.md`:**
      - `index.md` frente a los archivos reales: filas que faltan o sobran, estados desactualizados (por ejemplo un NOC cuyo riesgo ya se resolvió).

@@ -29,3 +29,7 @@ ADR-006 y ADR-008 fijaron tres reglas duras sobre `SPEC.md`: tope de 1000 línea
 ## Commit
 
 Ver entrada "Sesión — 2026-11-17 — criterio orgánico de tamaño de `SPEC.md`" en `brain/sesiones.md`.
+
+## Enmienda 2026-12-08
+
+La regla de 600 caracteres por línea no vuelve como tope. Solo se agrega un **aviso informativo en `housekeeping`**: las filas de más de ~600 caracteres se reportan para condensarlas con calma, fuera del horario de trabajo intenso. `ward` y `keepit` no avisan ni bloquean por esto. El tope de 1000 líneas sigue siendo solo referencia.

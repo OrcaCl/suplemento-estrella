@@ -92,7 +92,7 @@ Este README es intencionalmente breve. El detalle vive en `docs/`:
 
 ## Estado del proyecto
 
-Suplemento Estrella se encuentra en **desarrollo activo** (v0.14.0 — pre-1.0). La implementación de referencia está orientada a Claude Code; el harness fue diseñado para poder adaptarse a otros agentes, y Google Gemini ya es el primer runtime adicional.
+Suplemento Estrella se encuentra en **desarrollo activo** (pre-1.0; la versión vigente está en `plugin.json` y en el [`CHANGELOG.md`](CHANGELOG.md)). La implementación de referencia está orientada a Claude Code; el harness fue diseñado para poder adaptarse a otros agentes, y Google Gemini ya es el primer runtime adicional.
 
 Los forks y contribuciones son bienvenidos.
 

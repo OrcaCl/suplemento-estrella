@@ -1,4 +1,4 @@
-# ADR-014 — Suspender el experimento de segurización y volver a la base 0.15.0
+# ADR-025 — Suspender el experimento de segurización y volver a la base 0.15.0
 
 **Estado:** Vigente
 **Fecha:** 2026-12-08
