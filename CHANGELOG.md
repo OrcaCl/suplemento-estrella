@@ -4,7 +4,15 @@ Registro único de hitos del harness Suplemento Estrella — Core y todos sus ru
 
 Versionado semántico (semver) desde 2026-09-11 — antes cada componente versionaba solo por hash de commit git, sin relación con semver. El punto de partida `0.10.0` para Claude Code no es un cálculo retroactivo estricto: es una estimación de madurez relativa (pre-1.0, desarrollo activo) al momento de adoptar semver — ver ADR-001 en `brain/`.
 
-## Sin publicar (2026-11-17)
+## 0.17.2 — 2026-12-08 (preparada, sin publicar)
+
+### Changed
+- **[Runtime Claude Code v0.17.2]** Versión de recuperación. Un proyecto en desarrollo evidenció problemas con la 0.17.x: las restricciones de seguridad acumuladas desde la 0.16 bloqueaban flujos que funcionaban. El contenido del plugin vuelve a la base 0.15.0 más los cambios de ADR-011, ADR-012 y ADR-013 (abajo). Decisión en ADR-025. La versión sube a 0.17.2 para que `plugin update` la tome por encima de 0.17.0 y 0.17.1.
+
+### Removed
+- **[Runtime Claude Code v0.17.2]** Se retira de la línea publicada todo lo incorporado en 0.16.0, 0.17.0 y 0.17.1: skills `seguridad-por-diseno` y `preparar-deploy`, reglas `deny` y modos de seguridad, y las migraciones 0.16 y 0.17. **Cambio incompatible:** los proyectos que ya migraron a 0.16 o 0.17 pueden conservar restos (reglas `deny` en `.claude/settings.json`, campos de seguridad en `CLAUDE.md` o `SPEC.md`); se limpian a mano, el plugin no los toca. El contenido retirado sigue en las etiquetas `v0.16.0`, `v0.17.0` y `v0.17.1` y en las ramas de respaldo. La recuperación selectiva de lo que no es de seguridad queda para después.
+
+## Cambios del 2026-11-17, incluidos en 0.17.2
 
 ### Changed
 - **[Core]** `housekeeping` avisa (solo informa) de las filas de `SPEC.md` de más de ~600 caracteres, para condensarlas con calma; `ward` y `keepit` no avisan ni bloquean por esto (enmienda a ADR-011).

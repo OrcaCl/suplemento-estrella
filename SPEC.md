@@ -6,7 +6,7 @@
      Narrativa → brain/sesiones.md · cerrados → spec/cerrados.md (ID original, ordenado por ID) · header = solo fecha · "Última sesión" = 1 fila ≤ 400 car. · footer = 1 línea ≤ 300 car.
      Pendientes: SOLO en §3. Antes de commitear: revisar consistencia (lista en la skill spec-driven-development); el tamaño solo avisa. -->
 
-**Versión:** 0.15.0
+**Versión:** 0.17.2
 **Última actualización:** 2026-12-08
 
 ---
@@ -35,7 +35,7 @@ Suplemento Estrella es un **harness** de desarrollo asistido por agentes de cód
 | Skills en `suplemento-core` (Claude Code) | Ver `plugins/suplemento-core/skills/` |
 | Runtimes adicionales | `runtimes/gemini-antigravity/` — 14 skills traducidas para Google Gemini (Antigravity) |
 | Marketplace | Registrado y `suplemento-core` instalado en el propio Claude Code del autor |
-| Versión del plugin `suplemento-core` (Claude Code) | `0.15.0` (fijada en `plugin.json`; semver desde 0.10.0, antes solo hash de commit) |
+| Versión del plugin `suplemento-core` (Claude Code) | `0.17.2` (fijada en `plugin.json`; semver desde 0.10.0, antes solo hash de commit) |
 | Versión del runtime Gemini | `0.1.6` (`runtimes/gemini-antigravity/runtime.json` — versiona independiente del plugin, con campo `core_version` de referencia = `0.15.0`) |
 | Última sesión | 2026-12-08 — **Recuperación a la base 0.15.0 (ADR-025):** se suspendió el experimento de seguridad tras fallar un proyecto en desarrollo con la última versión del plugin. Rama activa `recovery/pre-security`; plugin instalado 0.15.0 leído en vivo desde este repo (no cambiar de rama). Ítem 10 suspendido. Nada publicado |
 
@@ -113,7 +113,7 @@ Cerrados: 1, 2, 4, 8, 11, 12, 13, 17 _(detalle en `spec/cerrados.md`)_
 | Componente | Módulo | Estado |
 |---|---|---|
 | Marketplace | `.claude-plugin/marketplace.json` | Registrado |
-| Plugin core (Claude Code) | `plugins/suplemento-core/` | Publicado v0.15.0 (instalado localmente en 0.15.0) |
+| Plugin core (Claude Code) | `plugins/suplemento-core/` | Preparado v0.17.2, sin publicar (recuperación, ADR-025); el plugin instalado se lee desde este repo |
 | Skill project-init | `plugins/suplemento-core/skills/project-init/` | Vigente — usada para inicializar este mismo repo |
 | Runtime Gemini (Antigravity) | `runtimes/gemini-antigravity/` | Vigente — 14 skills traducidas, incluye `01-brain-kms.md` y `14-code-comment-convention.md` |
 
@@ -130,4 +130,4 @@ Cerrados: 1, 2, 4, 8, 11, 12, 13, 17 _(detalle en `spec/cerrados.md`)_
 
 ---
 
-_SPEC.md — v0.15.0. Última actualización: 2026-12-08._
+_SPEC.md — v0.17.2. Última actualización: 2026-12-08._
